@@ -200,8 +200,10 @@ def solve_case(cap, weights, values):
 
 
 def main():
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as handle:
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(input_dir)[0]
+    with open(input_dir + "/" + name, "rb") as handle:
         nums = list(map(int, handle.read().split()))
     answers = []
     index = 1
@@ -213,7 +215,7 @@ def main():
         index += 2 * count
         answers.append(solve_case(cap, segment[0::2], segment[1::2]))
     out_name = name.rsplit(".", 1)[0] + ".out"
-    with open("/output/" + out_name, "wb") as handle:
+    with open(output_dir + "/" + out_name, "wb") as handle:
         handle.write(("\n".join(map(str, answers)) + "\n").encode())
 
 
